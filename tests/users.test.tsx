@@ -62,6 +62,7 @@ describe("progreso por persona", () => {
     expect(screen.getByRole("link", { name: /CapyVerbs/ }).getAttribute("href")).toBe(
       "https://canett606.github.io/capyverbs/?usuario=Ana",
     );
+    expect(screen.getByRole("button", { name: /CapiEuropa/ })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Cambiar de persona" }));
     expect(screen.getByRole("button", { name: /Ana/ })).toBeTruthy();
   });

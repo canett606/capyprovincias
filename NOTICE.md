@@ -1,3 +1,7 @@
+Los contornos de Europa salen de Natural Earth 110m, datos de dominio público
+(naturalearthdata.com), recortados al mapa de clase. Los microestados que no
+vienen a esa escala se dibujan con un punto.
+
 Contornos del mapa simplificados a partir de `spain-provinces.geojson`
 del proyecto click_that_hood.
 

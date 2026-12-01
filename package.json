@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "map": "node scripts/build-map.mjs",
+    "europe": "node scripts/build-europe.mjs",
     "icons": "node scripts/make-icons.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",

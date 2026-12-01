@@ -1,6 +1,6 @@
 # CapyProvincias
 
-Juego para practicar las 50 provincias de España. Misma idea que CapyVerbs: se abre en el móvil, se puede instalar y no hace falta una cuenta.
+Juego para practicar las 50 provincias de España, y también CapiEuropa: los países del mapa de clase. Misma idea que CapyVerbs: se abre en el móvil, se puede instalar y no hace falta una cuenta.
 
 El mapa del ejemplo trae ríos, coordenadas y ciudades que no son la pregunta. Aquí se pregunta la provincia. Ceuta y Melilla se ven en el mapa porque están en España, pero son ciudades autónomas y no entran en las partidas.
 

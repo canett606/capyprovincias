@@ -1,4 +1,5 @@
 import { Capybara } from "../components/Capybara";
+import { FamilyNav } from "../components/FamilyNav";
 import { activePerson, writeSave, type Save } from "../progress";
 
 export function ValenciaHome({
@@ -76,6 +77,7 @@ export function ValenciaHome({
           Sonido: {save.sound ? "sí" : "no"}
         </button>
       </div>
+      <FamilyNav onGo={onGo} current="valencia" label="Otros capis" />
     </section>
   );
 }

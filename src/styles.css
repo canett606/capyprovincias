@@ -88,6 +88,8 @@ a.primary {
   font-weight: 600;
 }
 
+.on-lagoon { color: #fffaf3; font-weight: 700; margin: 18px 0 0; }
+
 .back { margin-bottom: 12px; }
 
 .primary:disabled, .primary[aria-disabled="true"] { opacity: 0.55; }
@@ -174,6 +176,38 @@ input, select {
 .map-name p { margin: 4px 0 0; color: #3d534f; }
 
 .spain { width: 100%; height: auto; display: block; margin: 4px 0; }
+
+.europe-stage {
+  position: relative;
+  width: 100%;
+  margin: 8px 0 4px;
+}
+
+.europe-stage.focus {
+  width: min(100vw - 8px, 1360px, calc((100dvh - 120px) * 424 / 176));
+  margin-left: calc(50% - min(50vw - 4px, 680px, calc((100dvh - 120px) * 212 / 176)));
+}
+
+.europe-stage .europe {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0;
+  filter: drop-shadow(0 12px 18px rgb(6 48 58 / 24%));
+}
+
+.map-play { padding-bottom: 14px; }
+
+.map-play .prompt { margin-bottom: 2px; }
+
+.europe-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 12px;
+  margin: 8px 0 12px;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+}
 
 .hangman h2 { margin: 0.2rem 0 0.4rem; font-size: 1.05rem; }
 
