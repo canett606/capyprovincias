@@ -7,6 +7,7 @@ const GAMES = [
   { id: "rios", name: "CapyRíos", hint: "Los 22 ríos del examen", path: "/rios-inicio" },
   { id: "cordilleras", name: "CapyCordilleras", hint: "Cordilleras, montes y depresiones", path: "/cordilleras-inicio" },
   { id: "europa", name: "CapiEuropa", hint: "Los países del mapa", path: "/europa-inicio" },
+  { id: "eurorios", name: "Ríos y montes", hint: "De Europa, en el mapa", path: "/eurorios-inicio" },
 ];
 
 export function FamilyNav({

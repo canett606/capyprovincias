@@ -1,0 +1,13 @@
+---
+description: Subir los cambios listos a GitHub para usarlos desde otro aparato
+alwaysApply: true
+---
+
+Cuando un cambio de esta app queda listo, súbelo al repositorio y espera a que GitHub Pages termine. Así se puede abrir desde otro ordenador o desde el iPhone, no solo en este disco.
+
+- No dejes el cambio solo en local.
+- Usa el autor de un solo uso `git -c user.name="canett606" -c user.email="canett606@users.noreply.github.com"`.
+- No cambies la configuración de git.
+- El mensaje del commit va en español, en una línea, y explica el porqué.
+- No subas `data/`, `node_modules`, `dist`, capturas, `.env` ni claves.
+- Después de subir, vigila el workflow `pages.yml` hasta que termine.

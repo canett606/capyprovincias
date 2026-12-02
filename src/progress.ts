@@ -9,6 +9,8 @@ export type Save = {
   nouns: Record<string, number>;
   calendar: Record<string, number>;
   europe: Record<string, number>;
+  euroRivers: Record<string, number>;
+  euroRanges: Record<string, number>;
 };
 
 export type Person = {
@@ -21,6 +23,8 @@ export type Person = {
   nouns: Record<string, number>;
   calendar: Record<string, number>;
   europe: Record<string, number>;
+  euroRivers: Record<string, number>;
+  euroRanges: Record<string, number>;
   sessions: number;
   last: string;
 };
@@ -30,7 +34,7 @@ type Bank = {
   users: Record<string, Person>;
 };
 
-const EMPTY_SAVE: Save = { sound: true, wrong: {}, rivers: {}, ranges: {}, nouns: {}, calendar: {}, europe: {} };
+const EMPTY_SAVE: Save = { sound: true, wrong: {}, rivers: {}, ranges: {}, nouns: {}, calendar: {}, europe: {}, euroRivers: {}, euroRanges: {} };
 
 export function cleanName(raw: string): string {
   return raw.replace(/\s+/g, " ").trim().slice(0, 16);
@@ -72,6 +76,8 @@ export function choosePerson(rawName: string): Person | null {
       nouns: {},
       calendar: {},
       europe: {},
+      euroRivers: {},
+      euroRanges: {},
       sessions: 0,
       last: "",
     };
@@ -112,6 +118,8 @@ export function personBlurb(person: Person): string {
   const nouns = Object.keys(person.nouns).length;
   const calendar = Object.keys(person.calendar).length;
   const europe = Object.keys(person.europe).length;
+  const euroRivers = Object.keys(person.euroRivers).length;
+  const euroRanges = Object.keys(person.euroRanges).length;
   const faults = [
     provinces ? `${provinces} ${provinces === 1 ? "provincia" : "provincias"}` : "",
     rivers ? `${rivers} ${rivers === 1 ? "río" : "ríos"}` : "",
@@ -119,6 +127,8 @@ export function personBlurb(person: Person): string {
     nouns ? `${nouns} ${nouns === 1 ? "paraula" : "paraules"}` : "",
     calendar ? `${calendar} ${calendar === 1 ? "calendari" : "calendaris"}` : "",
     europe ? `${europe} ${europe === 1 ? "país" : "países"}` : "",
+    euroRivers ? `${euroRivers} ${euroRivers === 1 ? "río europeo" : "ríos europeos"}` : "",
+    euroRanges ? `${euroRanges} ${euroRanges === 1 ? "monte europeo" : "montes europeos"}` : "",
   ].filter(Boolean);
   const days = `${person.sessions} ${person.sessions === 1 ? "día" : "días"}`;
   const pending = faults.length ? faults.join(" · ") : "sin fallos guardados";
@@ -127,7 +137,7 @@ export function personBlurb(person: Person): string {
 
 export function loadSave(): Save {
   const person = activePerson();
-  if (!person) return { sound: EMPTY_SAVE.sound, wrong: {}, rivers: {}, ranges: {}, nouns: {}, calendar: {}, europe: {} };
+  if (!person) return { sound: EMPTY_SAVE.sound, wrong: {}, rivers: {}, ranges: {}, nouns: {}, calendar: {}, europe: {}, euroRivers: {}, euroRanges: {} };
   return {
     sound: person.sound,
     wrong: { ...person.wrong },
@@ -136,6 +146,8 @@ export function loadSave(): Save {
     nouns: { ...person.nouns },
     calendar: { ...person.calendar },
     europe: { ...person.europe },
+    euroRivers: { ...person.euroRivers },
+    euroRanges: { ...person.euroRanges },
   };
 }
 
@@ -153,6 +165,8 @@ export function writeSave(save: Save): void {
     nouns: counts(save.nouns),
     calendar: counts(save.calendar),
     europe: counts(save.europe),
+    euroRivers: counts(save.euroRivers),
+    euroRanges: counts(save.euroRanges),
   };
   writeBank(bank);
 }
@@ -186,6 +200,22 @@ export function rememberNoun(id: string, ok: boolean): void {
   if (!activePerson()) return;
   if (ok) delete save.nouns[id];
   else save.nouns[id] = (save.nouns[id] ?? 0) + 1;
+  writeSave(save);
+}
+
+export function rememberEuroRiver(id: string, ok: boolean): void {
+  const save = loadSave();
+  if (!activePerson()) return;
+  if (ok) delete save.euroRivers[id];
+  else save.euroRivers[id] = (save.euroRivers[id] ?? 0) + 1;
+  writeSave(save);
+}
+
+export function rememberEuroRange(id: string, ok: boolean): void {
+  const save = loadSave();
+  if (!activePerson()) return;
+  if (ok) delete save.euroRanges[id];
+  else save.euroRanges[id] = (save.euroRanges[id] ?? 0) + 1;
   writeSave(save);
 }
 
@@ -248,6 +278,8 @@ function sanitizePerson(key: string, value: unknown): Person | null {
     nouns: counts(row.nouns),
     calendar: counts(row.calendar),
     europe: counts(row.europe),
+    euroRivers: counts(row.euroRivers),
+    euroRanges: counts(row.euroRanges),
     sessions: Math.max(0, Math.floor(Number(row.sessions) || 0)),
     last: typeof row.last === "string" && /^\d{4}-\d{2}-\d{2}$/.test(row.last) ? row.last : "",
   };
@@ -266,6 +298,8 @@ function readLegacy(): Save | null {
       nouns: counts(parsed.nouns),
       calendar: counts(parsed.calendar),
       europe: counts(parsed.europe),
+      euroRivers: counts(parsed.euroRivers),
+      euroRanges: counts(parsed.euroRanges),
     };
   } catch {
     return null;

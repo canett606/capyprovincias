@@ -7,6 +7,10 @@ import { AtlasScreen } from "./screens/AtlasScreen";
 import { EuropeAtlasScreen } from "./screens/EuropeAtlasScreen";
 import { EuropeHangmanScreen } from "./screens/EuropeHangmanScreen";
 import { EuropeQuizScreen } from "./screens/EuropeQuizScreen";
+import { EuroAtlasScreen } from "./screens/EuroAtlasScreen";
+import { EuroHangmanScreen } from "./screens/EuroHangmanScreen";
+import { EuroQuizScreen } from "./screens/EuroQuizScreen";
+import { EuroRoomScreen } from "./screens/EuroRoomScreen";
 import { HangmanScreen } from "./screens/HangmanScreen";
 import { QuizScreen } from "./screens/QuizScreen";
 import { RangeAtlasScreen } from "./screens/RangeAtlasScreen";
@@ -93,6 +97,18 @@ export function App() {
   else if (route === "/europa-repaso") screen = <EuropeQuizScreen mode="review" onExit={() => go("/europa-inicio")} />;
   else if (route === "/europa-ahorcado") screen = <EuropeHangmanScreen onExit={() => go("/europa-inicio")} />;
   else if (route === "/europa-paises") screen = <EuropeAtlasScreen onExit={() => go("/europa-inicio")} />;
+  else if (route === "/eurorios-inicio") screen = <EuroHome save={save} onSave={setSave} onGo={go} />;
+  else if (route === "/eurorios") screen = <EuroQuizScreen key="eurorios" topic="rios" mode="text" onExit={() => go("/eurorios-inicio")} />;
+  else if (route === "/eurorios-mapa") screen = <EuroQuizScreen key="eurorios-mapa" topic="rios" mode="map" onExit={() => go("/eurorios-inicio")} />;
+  else if (route === "/eurorios-repaso") screen = <EuroQuizScreen key="eurorios-repaso" topic="rios" mode="review" onExit={() => go("/eurorios-inicio")} />;
+  else if (route === "/eurorios-ahorcado") screen = <EuroHangmanScreen key="eurorios-ahorcado" topic="rios" onExit={() => go("/eurorios-inicio")} />;
+  else if (route === "/eurorios-atlas") screen = <EuroAtlasScreen key="eurorios-atlas" topic="rios" onExit={() => go("/eurorios-inicio")} />;
+  else if (route === "/euromontes") screen = <EuroQuizScreen key="euromontes" topic="montes" mode="text" onExit={() => go("/eurorios-inicio")} />;
+  else if (route === "/euromontes-mapa") screen = <EuroQuizScreen key="euromontes-mapa" topic="montes" mode="map" onExit={() => go("/eurorios-inicio")} />;
+  else if (route === "/euromontes-repaso") screen = <EuroQuizScreen key="euromontes-repaso" topic="montes" mode="review" onExit={() => go("/eurorios-inicio")} />;
+  else if (route === "/euromontes-ahorcado") screen = <EuroHangmanScreen key="euromontes-ahorcado" topic="montes" onExit={() => go("/eurorios-inicio")} />;
+  else if (route === "/euromontes-atlas") screen = <EuroAtlasScreen key="euromontes-atlas" topic="montes" onExit={() => go("/eurorios-inicio")} />;
+  else if (route === "/eurorios-red") screen = <EuroRoomScreen onExit={() => go("/eurorios-inicio")} />;
   else if (route === "/valencia-inicio") screen = <ValenciaHome save={save} onSave={setSave} onGo={go} />;
   else if (route === "/noms") screen = <NounScreen mode="practica" onExit={() => go("/valencia-inicio")} />;
   else if (route === "/noms-examen") screen = <NounScreen mode="examen" onExit={() => go("/valencia-inicio")} />;
@@ -373,6 +389,92 @@ function EuropeHome({
         </button>
       </div>
       <FamilyNav onGo={onGo} current="europa" label="Otros capis" />
+    </section>
+  );
+}
+
+function EuroHome({
+  save,
+  onSave,
+  onGo,
+}: {
+  save: ReturnType<typeof loadSave>;
+  onSave: (save: ReturnType<typeof loadSave>) => void;
+  onGo: (path: string) => void;
+}) {
+  const riverMisses = Object.keys(save.euroRivers).length;
+  const rangeMisses = Object.keys(save.euroRanges).length;
+  const who = activePerson();
+  return (
+    <section>
+      <button className="ghost back" type="button" onClick={() => onGo("/")}>
+        Elegir otro juego
+      </button>
+      <header className="hero">
+        <Capybara mood="happy" label="Ríos y montes de Europa" />
+        <p className="eyebrow">{who ? who.name : "Europa"}</p>
+        <h1>Ríos y montes</h1>
+        <p>Los ríos y los montes del mapa de Europa. Escribes el nombre en este móvil, sin cuenta.</p>
+      </header>
+      <nav className="menu" aria-label="Ríos">
+        <p className="on-lagoon">Ríos</p>
+        <button className="primary" type="button" onClick={() => onGo("/eurorios")}>
+          Preguntas
+          <small>el río</small>
+        </button>
+        <button className="primary" type="button" onClick={() => onGo("/eurorios-ahorcado")}>
+          Ahorcado
+          <small>el río</small>
+        </button>
+        <button className="primary" type="button" onClick={() => onGo("/eurorios-mapa")}>
+          Mapa
+          <small>el río</small>
+        </button>
+        <button className="primary" type="button" onClick={() => onGo("/eurorios-repaso")}>
+          Ríos fallados{riverMisses ? ` (${riverMisses})` : ""}
+        </button>
+      </nav>
+      <nav className="menu" aria-label="Montes">
+        <p className="on-lagoon">Montes</p>
+        <button className="primary" type="button" onClick={() => onGo("/euromontes")}>
+          Preguntas
+          <small>el monte</small>
+        </button>
+        <button className="primary" type="button" onClick={() => onGo("/euromontes-ahorcado")}>
+          Ahorcado
+          <small>el monte</small>
+        </button>
+        <button className="primary" type="button" onClick={() => onGo("/euromontes-mapa")}>
+          Mapa
+          <small>el monte</small>
+        </button>
+        <button className="primary" type="button" onClick={() => onGo("/euromontes-repaso")}>
+          Montes fallados{rangeMisses ? ` (${rangeMisses})` : ""}
+        </button>
+      </nav>
+      <div className="subnav">
+        <button className="ghost" type="button" onClick={() => onGo("/eurorios-atlas")}>
+          Los ríos
+        </button>
+        <button className="ghost" type="button" onClick={() => onGo("/euromontes-atlas")}>
+          Los montes
+        </button>
+        <button className="ghost" type="button" onClick={() => onGo("/eurorios-red")}>
+          Jugar en red
+        </button>
+        <button
+          className="ghost"
+          type="button"
+          onClick={() => {
+            const next = { ...save, sound: !save.sound };
+            writeSave(next);
+            onSave(next);
+          }}
+        >
+          Sonido: {save.sound ? "sí" : "no"}
+        </button>
+      </div>
+      <FamilyNav onGo={onGo} current="eurorios" label="Otros capis" />
     </section>
   );
 }

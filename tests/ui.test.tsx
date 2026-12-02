@@ -8,6 +8,7 @@ import { CalendarSheetScreen } from "../src/screens/CalendarSheetScreen";
 import { NounScreen } from "../src/screens/NounScreen";
 import { RangeQuizScreen } from "../src/screens/RangeQuizScreen";
 import { EuropeAtlasScreen } from "../src/screens/EuropeAtlasScreen";
+import { EuroAtlasScreen } from "../src/screens/EuroAtlasScreen";
 import { RiverAtlasScreen } from "../src/screens/RiverAtlasScreen";
 import { RiverQuizScreen } from "../src/screens/RiverQuizScreen";
 import { planRanges } from "../shared/ranges";
@@ -52,6 +53,24 @@ describe("mapa de países para aprender", () => {
     fireEvent.click(screen.getByRole("button", { name: "Francia" }));
     expect(screen.getByRole("status").textContent).toContain("Francia");
     expect(screen.getByRole("status").textContent).toContain("París");
+  });
+});
+
+describe("mapa de ríos y montes de Europa", () => {
+  it("enseña los ríos en el mapa y el nombre al pulsar uno", () => {
+    render(<EuroAtlasScreen topic="rios" onExit={() => undefined} />);
+    const rivers = screen.getAllByRole("button").filter((button) => button.getAttribute("aria-label"));
+    expect(rivers.length).toBe(28);
+    fireEvent.click(screen.getByRole("button", { name: "Danubio" }));
+    expect(screen.getByRole("status").textContent).toContain("Danubio");
+  });
+
+  it("enseña los montes en el mapa y el nombre al pulsar uno", () => {
+    render(<EuroAtlasScreen topic="montes" onExit={() => undefined} />);
+    const ranges = screen.getAllByRole("button").filter((button) => button.getAttribute("aria-label"));
+    expect(ranges.length).toBe(8);
+    fireEvent.click(screen.getByRole("button", { name: "Pirineos" }));
+    expect(screen.getByRole("status").textContent).toContain("Pirineos");
   });
 });
 
