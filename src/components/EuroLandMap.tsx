@@ -1,3 +1,5 @@
+import { useId } from "react";
+import { REGION_COLOR, getCountry } from "../../shared/europe";
 import { EUROPE_PATHS } from "../../shared/europePaths";
 import {
   EURO_FRAME,
@@ -7,8 +9,6 @@ import {
   getEuroRange,
   getEuroRiver,
 } from "../../shared/euroLand";
-
-const LAND = "#d7efe4";
 
 export function EuroLandMap({
   topic,
@@ -23,21 +23,29 @@ export function EuroLandMap({
   size?: "focus" | "inline" | "board";
   onPick?: (id: string) => void;
 }) {
+  const uid = useId().replace(/:/g, "");
   const rivers = [...EURO_RIVERS.filter((river) => river.id !== activeId), ...EURO_RIVERS.filter((river) => river.id === activeId)];
   const ranges = [...EURO_RANGES.filter((range) => range.id !== activeId), ...EURO_RANGES.filter((range) => range.id === activeId)];
   return (
     <div className={size === "focus" ? "europe-stage focus" : size === "board" ? "europe-stage board" : "europe-stage"}>
       <svg className="europe" viewBox={`${EURO_FRAME.x} ${EURO_FRAME.y} ${EURO_FRAME.w} ${EURO_FRAME.h}`} role={onPick ? "group" : "img"} aria-label={label}>
-        <rect x={EURO_FRAME.x} y={EURO_FRAME.y} width={EURO_FRAME.w} height={EURO_FRAME.h} rx="18" fill="#8ed3e6" />
+        <defs>
+          <linearGradient id={`${uid}-sea`} x1="0" y1="0" x2="0.2" y2="1">
+            <stop offset="0%" stopColor="#d7f4fb" />
+            <stop offset="55%" stopColor="#8ed0e4" />
+            <stop offset="100%" stopColor="#3f95b4" />
+          </linearGradient>
+        </defs>
+        <rect x={EURO_FRAME.x} y={EURO_FRAME.y} width={EURO_FRAME.w} height={EURO_FRAME.h} rx="18" fill={`url(#${uid}-sea)`} />
         <g pointerEvents="none">
           {Object.entries(EUROPE_PATHS).map(([id, d]) => (
-            <path key={id} d={d} fill={LAND} stroke="#fffaf3" strokeWidth="1.1" strokeLinejoin="round" />
+            <path key={id} d={d} fill={REGION_COLOR[getCountry(id).region]} stroke="#fffaf3" strokeWidth="1.15" strokeLinejoin="round" />
           ))}
         </g>
         {topic === "montes"
           ? ranges.map((range) => {
               const active = range.id === activeId;
-              const fill = active ? "#ef7d1a" : range.tone === "verde" ? "#2f9e5a" : "#d64545";
+              const stroke = active ? "#ef7d1a" : range.tone === "verde" ? "#1f8a4c" : "#d23b3b";
               return (
                 <g
                   key={range.id}
@@ -45,7 +53,6 @@ export function EuroLandMap({
                   role={onPick ? "button" : undefined}
                   tabIndex={onPick ? 0 : undefined}
                   aria-label={onPick ? range.name : undefined}
-                  transform={`rotate(${range.rotate} ${range.cx} ${range.cy})`}
                   onClick={onPick ? () => onPick(range.id) : undefined}
                   onKeyDown={
                     onPick
@@ -57,16 +64,15 @@ export function EuroLandMap({
                       : undefined
                   }
                 >
-                  <ellipse cx={range.cx} cy={range.cy} rx={range.rx} ry={range.ry} fill={fill} fillOpacity={active ? 0.95 : 0.72} stroke="#1b2a28" strokeWidth={active ? 1.4 : 0.6} />
-                  {onPick ? (
-                    <ellipse cx={range.cx} cy={range.cy} rx={range.rx + 4} ry={range.ry + 3} fill="transparent" pointerEvents="all" />
-                  ) : null}
+                  <path d={range.d} fill="none" stroke="#fffaf3" strokeWidth={active ? 8 : 6.2} strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={range.d} fill="none" stroke={stroke} strokeWidth={active ? 4.2 : 3.2} strokeLinecap="round" strokeLinejoin="round" />
+                  {onPick ? <path d={range.d} fill="none" stroke="transparent" strokeWidth="14" strokeLinecap="round" pointerEvents="stroke" /> : null}
                 </g>
               );
             })
           : rivers.map((river) => {
               const active = river.id === activeId;
-              const width = active ? 3.4 : river.major ? 2.2 : 1.5;
+              const width = active ? 3.2 : river.major ? 2.15 : 1.45;
               return (
                 <g
                   key={river.id}
@@ -85,11 +91,9 @@ export function EuroLandMap({
                       : undefined
                   }
                 >
-                  <path d={river.d} fill="none" stroke="#fffaf3" strokeWidth={width + 1.4} strokeLinecap="round" strokeLinejoin="round" />
-                  <path d={river.d} fill="none" stroke={active ? "#ef7d1a" : "#1d5f9e"} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
-                  {onPick ? (
-                    <path d={river.d} fill="none" stroke="transparent" strokeWidth="12" strokeLinecap="round" pointerEvents="stroke" />
-                  ) : null}
+                  <path d={river.d} fill="none" stroke="#f4fbff" strokeWidth={width + 1.5} strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={river.d} fill="none" stroke={active ? "#ef7d1a" : "#165a92"} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
+                  {onPick ? <path d={river.d} fill="none" stroke="transparent" strokeWidth="12" strokeLinecap="round" pointerEvents="stroke" /> : null}
                 </g>
               );
             })}
