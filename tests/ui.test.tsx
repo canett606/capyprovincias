@@ -7,6 +7,7 @@ import { CalendarQuizScreen } from "../src/screens/CalendarQuizScreen";
 import { CalendarSheetScreen } from "../src/screens/CalendarSheetScreen";
 import { NounScreen } from "../src/screens/NounScreen";
 import { RangeQuizScreen } from "../src/screens/RangeQuizScreen";
+import { EuropeAtlasScreen } from "../src/screens/EuropeAtlasScreen";
 import { RiverAtlasScreen } from "../src/screens/RiverAtlasScreen";
 import { RiverQuizScreen } from "../src/screens/RiverQuizScreen";
 import { planRanges } from "../shared/ranges";
@@ -40,6 +41,17 @@ describe("escribir la provincia", () => {
     fireEvent.change(input, { target: { value: "Bizkaia" } });
     fireEvent.keyDown(input, { key: "Enter" });
     expect(sent).toEqual(["Bizkaia"]);
+  });
+});
+
+describe("mapa de países para aprender", () => {
+  it("enseña todos los países en el mapa y el nombre al pulsar uno", () => {
+    render(<EuropeAtlasScreen onExit={() => undefined} />);
+    const countries = screen.getAllByRole("button").filter((button) => button.getAttribute("aria-label") && button.getAttribute("aria-label") !== "Volver");
+    expect(countries.length).toBe(49);
+    fireEvent.click(screen.getByRole("button", { name: "Francia" }));
+    expect(screen.getByRole("status").textContent).toContain("Francia");
+    expect(screen.getByRole("status").textContent).toContain("París");
   });
 });
 

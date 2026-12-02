@@ -66,19 +66,21 @@ export function EuropeMap({
   tone,
   label,
   size = "focus",
+  onPick,
 }: {
   activeId?: string;
   tone: "quiz" | "atlas";
   label: string;
-  size?: "focus" | "inline";
+  size?: "focus" | "inline" | "board";
+  onPick?: (id: string) => void;
 }) {
   const uid = useId().replace(/:/g, "");
   const ids = Object.keys(EUROPE_PATHS);
   const ordered = [...ids.filter((id) => id !== activeId), ...(activeId ? [activeId] : [])];
   const numbered = COUNTRIES.filter((country) => country.mark);
   return (
-    <div className={size === "focus" ? "europe-stage focus" : "europe-stage"}>
-      <svg className="europe" viewBox={`${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}`} role="img" aria-label={label}>
+    <div className={size === "focus" ? "europe-stage focus" : size === "board" ? "europe-stage board" : "europe-stage"}>
+      <svg className="europe" viewBox={`${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}`} role={onPick ? "group" : "img"} aria-label={label}>
         <defs>
           <linearGradient id={`${uid}-sea`} x1="0" y1="0" x2="0.15" y2="1">
             <stop offset="0%" stopColor="#d9f6fc" />
@@ -94,19 +96,39 @@ export function EuropeMap({
           const country = getCountry(id);
           const active = id === activeId;
           const fill = active ? "#ef7d1a" : tone === "atlas" ? REGION_COLOR[country.region] : QUIZ_FILL;
+          const dot = DOTS.has(id);
+          const at = dot ? countryAnchor(id) : null;
           return (
-            <path
+            <g
               key={id}
-              d={EUROPE_PATHS[id]}
-              fill={fill}
-              stroke={active ? "#1b2a28" : "#fffaf3"}
-              strokeWidth={active ? 2.4 : 1.15}
-              strokeLinejoin="round"
-              filter={active ? `url(#${uid}-glow)` : undefined}
-            />
+              className={onPick ? "country-hit" : undefined}
+              role={onPick ? "button" : undefined}
+              tabIndex={onPick ? 0 : undefined}
+              aria-label={onPick ? country.name : undefined}
+              onClick={onPick ? () => onPick(id) : undefined}
+              onKeyDown={
+                onPick
+                  ? (event) => {
+                      if (event.key !== "Enter" && event.key !== " ") return;
+                      event.preventDefault();
+                      onPick(id);
+                    }
+                  : undefined
+              }
+            >
+              <path
+                d={EUROPE_PATHS[id]}
+                fill={fill}
+                stroke={active ? "#1b2a28" : "#fffaf3"}
+                strokeWidth={active ? 2.4 : 1.15}
+                strokeLinejoin="round"
+                filter={active ? `url(#${uid}-glow)` : undefined}
+              />
+              {onPick && at ? <circle cx={at.x} cy={at.y} r={8} fill="transparent" pointerEvents="all" /> : null}
+            </g>
           );
         })}
-        <g aria-hidden="true">
+        <g aria-hidden="true" pointerEvents="none">
           {numbered.map((country) => {
             const at = countryAnchor(country.id);
             const fit = markFit(country.id);
